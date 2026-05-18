@@ -2,7 +2,6 @@ services:
   - type: web
     name: snake-by-sofiya
     runtime: static
-    plan: free
     branch: main
     autoDeploy: true
     buildCommand: echo "Static site ready"
