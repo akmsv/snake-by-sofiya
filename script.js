@@ -119,11 +119,19 @@ function updateScore() {
 }
 
 function getBestScore() {
-  return Number(localStorage.getItem(`snake-best-${selectedDifficulty}`)) || 0;
+  try {
+    return Number(localStorage.getItem(`snake-best-${selectedDifficulty}`)) || 0;
+  } catch {
+    return 0;
+  }
 }
 
 function setBestScore(value) {
-  localStorage.setItem(`snake-best-${selectedDifficulty}`, String(value));
+  try {
+    localStorage.setItem(`snake-best-${selectedDifficulty}`, String(value));
+  } catch {
+    // Some in-app/mobile browsers can block storage; the game should still run.
+  }
 }
 
 function startCountdown() {
