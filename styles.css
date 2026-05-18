@@ -1,0 +1,547 @@
+:root {
+  color-scheme: dark;
+  --page: #101119;
+  --panel: #191b29;
+  --panel-soft: #232638;
+  --line: #363a53;
+  --text: #f6f5ef;
+  --muted: #b9bfd5;
+  --green: #72f28b;
+  --green-deep: #16a85d;
+  --yellow: #ffd45e;
+  --pink: #ff5d9e;
+  --cyan: #52d7ff;
+  --danger: #ff5866;
+  --shadow: 0 24px 70px rgb(0 0 0 / 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgb(114 242 139 / 0.16), transparent 30rem),
+    radial-gradient(circle at bottom right, rgb(255 93 158 / 0.12), transparent 28rem),
+    var(--page);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shell {
+  width: min(100%, 980px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: grid;
+  grid-template-rows: auto minmax(0, auto);
+  gap: 12px;
+  align-content: center;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: end;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--green);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 3.2rem;
+  line-height: 0.95;
+}
+
+h2 {
+  font-size: 2.35rem;
+  line-height: 1;
+}
+
+.score-row {
+  display: flex;
+  gap: 10px;
+}
+
+.score-box {
+  min-width: 104px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: rgb(25 27 41 / 0.9);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.18);
+}
+
+.score-box span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.score-box strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.game-stage {
+  position: relative;
+  width: min(100%, 720px, calc(100dvh - 126px));
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  background: #11131e;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(9 10 18 / 0.72);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.01);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.panel {
+  width: min(100%, 520px);
+  max-height: 100%;
+  border: 1px solid var(--line);
+  background: rgb(25 27 41 / 0.94);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.menu-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.difficulty-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.difficulty-card {
+  width: 100%;
+  min-height: 68px;
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+  text-align: left;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    transform 140ms ease;
+}
+
+.difficulty-card:hover,
+.difficulty-card:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--cyan);
+  outline: none;
+}
+
+.difficulty-card.is-selected {
+  border-color: var(--green);
+  background: rgb(20 69 47 / 0.9);
+}
+
+.difficulty-card span {
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.difficulty-card small {
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.primary-button,
+.ghost-button {
+  min-height: 44px;
+  padding: 0 18px;
+  font-weight: 900;
+  transition:
+    transform 140ms ease,
+    filter 140ms ease,
+    border-color 140ms ease;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--green), var(--yellow));
+  color: #101119;
+}
+
+.ghost-button {
+  border: 1px solid var(--line);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.primary-button:hover,
+.primary-button:focus-visible,
+.ghost-button:hover,
+.ghost-button:focus-visible,
+.control-button:hover,
+.control-button:focus-visible {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  outline: none;
+}
+
+.countdown-screen {
+  background: rgb(9 10 18 / 0.42);
+}
+
+.countdown-text {
+  color: var(--yellow);
+  font-size: 6.2rem;
+  font-weight: 1000;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow:
+    0 6px 0 #101119,
+    0 0 28px rgb(255 212 94 / 0.75);
+  animation: countdown-pop 520ms ease both;
+}
+
+.game-over-panel {
+  display: grid;
+  gap: 12px;
+  text-align: center;
+}
+
+.game-over-panel img {
+  width: min(100%, 250px);
+  aspect-ratio: 1;
+  justify-self: center;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.ha {
+  color: var(--pink);
+  font-size: 3.65rem;
+  font-weight: 1000;
+  line-height: 0.9;
+  text-shadow: 0 0 24px rgb(255 93 158 / 0.55);
+}
+
+.final-score {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.final-score strong {
+  color: var(--text);
+  font-size: 1.35rem;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.controls {
+  display: none;
+  justify-content: center;
+  gap: 8px;
+}
+
+.controls > div {
+  display: flex;
+  gap: 8px;
+}
+
+.control-button {
+  width: 58px;
+  height: 48px;
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+  color: var(--text);
+  font-weight: 900;
+}
+
+@keyframes countdown-pop {
+  0% {
+    transform: scale(0.72);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    padding: 14px;
+    align-content: center;
+    gap: 10px;
+  }
+
+  .hud {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .score-row {
+    width: 100%;
+  }
+
+  .score-box {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.7rem;
+  }
+
+  .game-stage {
+    width: min(100%, calc(100dvh - 142px));
+  }
+
+  .overlay {
+    padding: 10px;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  .menu-panel {
+    gap: 10px;
+  }
+
+  .difficulty-grid {
+    gap: 7px;
+  }
+
+  .difficulty-card {
+    min-height: 52px;
+    padding: 8px 10px;
+  }
+
+  .difficulty-card span {
+    font-size: 0.95rem;
+  }
+
+  .difficulty-card small {
+    font-size: 0.76rem;
+    line-height: 1.22;
+  }
+
+  .primary-button,
+  .ghost-button {
+    min-height: 38px;
+  }
+
+  .countdown-text {
+    font-size: 3.8rem;
+  }
+
+  .ha {
+    font-size: 2.35rem;
+  }
+
+  .game-over-panel {
+    gap: 8px;
+  }
+
+  .game-over-panel img {
+    width: min(100%, 155px);
+  }
+}
+
+@media (max-width: 720px) and (pointer: coarse) {
+  .shell {
+    align-content: start;
+  }
+
+  .game-stage {
+    width: min(100%, calc(100dvh - 238px));
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (min-width: 721px) and (max-height: 760px) {
+  .shell {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 8px;
+  }
+
+  .eyebrow {
+    margin-bottom: 2px;
+    font-size: 0.68rem;
+  }
+
+  h1 {
+    font-size: 2.55rem;
+  }
+
+  h2 {
+    font-size: 1.95rem;
+  }
+
+  .score-box {
+    min-width: 92px;
+    padding: 6px 10px;
+  }
+
+  .score-box span {
+    font-size: 0.68rem;
+  }
+
+  .score-box strong {
+    font-size: 1.15rem;
+  }
+
+  .game-stage {
+    width: min(100%, 720px, calc(100dvh - 92px));
+  }
+
+  .overlay {
+    padding: 12px;
+  }
+
+  .panel {
+    width: min(100%, 460px);
+    padding: 16px;
+  }
+
+  .menu-panel {
+    gap: 12px;
+  }
+
+  .difficulty-grid {
+    gap: 8px;
+  }
+
+  .difficulty-card {
+    min-height: 58px;
+    padding: 9px 12px;
+  }
+
+  .difficulty-card span {
+    font-size: 0.96rem;
+  }
+
+  .difficulty-card small {
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+
+  .primary-button,
+  .ghost-button {
+    min-height: 40px;
+  }
+
+  .countdown-text {
+    font-size: 5rem;
+  }
+
+  .game-over-panel {
+    gap: 9px;
+  }
+
+  .game-over-panel img {
+    width: min(100%, 190px);
+  }
+
+  .ha {
+    font-size: 3rem;
+  }
+
+  .final-score {
+    font-size: 0.98rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Змейка</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hud" aria-label="Панель игры">
+        <div>
+          <p class="eyebrow">Arcade Snake</p>
+          <h1>Змейка</h1>
+        </div>
+        <div class="score-row" aria-live="polite">
+          <div class="score-box">
+            <span>Счет</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="score-box">
+            <span>Рекорд</span>
+            <strong id="bestScore">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-stage" aria-label="Игровое поле">
+        <canvas id="gameCanvas" width="600" height="600" aria-label="Поле игры Змейка"></canvas>
+
+        <div id="menuScreen" class="overlay is-visible">
+          <div class="panel menu-panel">
+            <p class="eyebrow">Выбор уровня</p>
+            <h2>Готов к охоте?</h2>
+            <div class="difficulty-grid" role="radiogroup" aria-label="Сложность">
+              <button class="difficulty-card is-selected" type="button" data-difficulty="easy" aria-pressed="true">
+                <span>Простой</span>
+                <small>Сквозь стены, спокойный темп</small>
+              </button>
+              <button class="difficulty-card" type="button" data-difficulty="normal" aria-pressed="false">
+                <span>Средний</span>
+                <small>Стены опасны, быстрее</small>
+              </button>
+              <button class="difficulty-card" type="button" data-difficulty="hard" aria-pressed="false">
+                <span>Сложный</span>
+                <small>Быстро, стены и препятствия</small>
+              </button>
+            </div>
+            <button id="startButton" class="primary-button" type="button">Старт</button>
+          </div>
+        </div>
+
+        <div id="countdownScreen" class="overlay countdown-screen" aria-live="assertive">
+          <div id="countdownText" class="countdown-text">Ready</div>
+        </div>
+
+        <div id="gameOverScreen" class="overlay">
+          <div class="panel game-over-panel">
+            <img src="assets/laughing-snake-meme.png" alt="Смеющаяся пиксельная змейка" />
+            <p class="ha">Ha Ha Ha</p>
+            <h2>Игра окончена</h2>
+            <p class="final-score">Твой счет: <strong id="finalScore">0</strong></p>
+            <div class="action-row">
+              <button id="retryButton" class="primary-button" type="button">Еще раз</button>
+              <button id="backToMenuButton" class="ghost-button" type="button">Меню</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Управление">
+        <button class="control-button" type="button" data-direction="up" aria-label="Вверх">▲</button>
+        <div>
+          <button class="control-button" type="button" data-direction="left" aria-label="Влево">◀</button>
+          <button class="control-button" type="button" data-direction="down" aria-label="Вниз">▼</button>
+          <button class="control-button" type="button" data-direction="right" aria-label="Вправо">▶</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
